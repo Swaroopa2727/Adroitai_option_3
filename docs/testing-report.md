@@ -1,0 +1,7 @@
+# Testing and outstanding work
+
+Checks performed: JavaScript syntax via `node --check`; local Python HTTP server; in-app browser visual inspection of the home and services heroes at the available approximately 768-pixel-wide viewport; contact page accessibility tree confirmed that the Generative AI query parameter selects the correct option. The home and services pages rendered and the generated hero image loaded. The browser review was limited; full desktop/mobile screenshot passes and cross-browser, accessibility, performance, console, contrast and motion-interruption audits remain outstanding.
+
+The brief's interactive Three.js sculpture, GSAP/ScrollTrigger choreography, interactive ecosystem and service morph, page transitions, unique artwork for all twelve services, logo export variants, local fonts, sitemap and full asset suite have not been implemented. The static site uses CSS motion and a generated image as a fallback. No Lighthouse or field performance scores were measured. The form is intentionally disconnected and does not claim delivery. Browser/device testing outside the in-app browser was not performed. No previous site was present in the workspace to compare.
+
+Header update: verified the home hero at the in-app browser desktop viewport, confirmed the navigation stays visible on scroll, and tested pause/resume control. JavaScript syntax passed `node --check`. Mobile and cross-browser retesting of this update remains outstanding.
