@@ -157,6 +157,9 @@ footer .eyebrow { color: var(--peach-light); }
 }
 .nav-dropdown > .nav-parent {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 10px 0;
 }
 .nav-dropdown > .nav-parent[aria-current="page"]::after {
@@ -177,14 +180,14 @@ footer .eyebrow { color: var(--peach-light); }
   line-height: 1;
   font: inherit;
 }
-.nav-chevron[aria-expanded="true"] { transform: rotate(180deg); }
+.nav-chevron-toggle[aria-expanded="true"] .nav-chevron { transform: rotate(225deg); }
 .nav-submenu {
   display: none;
   position: absolute;
   top: calc(100% + 12px);
   left: -18px;
   z-index: 30;
-  min-width: 220px;
+  min-width: 170px;
   padding: 8px;
   background: var(--midnight-plum);
   border: 1px solid rgba(255,255,255,.2);
@@ -195,12 +198,13 @@ footer .eyebrow { color: var(--peach-light); }
   display: block;
   padding: 10px 12px;
   font-size: 13px;
+  white-space: nowrap;
 }
-.nav-submenu a:hover, .nav-submenu a:focus-visible { background: rgba(255,255,255,.1); }
+.nav-submenu a:hover, .nav-submenu a:focus-visible, .nav-submenu a[aria-current="page"] { background: rgba(255,255,255,.12); color: var(--peach-light); }
 @media (max-width: 900px) {
   .nav-dropdown { display: grid; grid-template-columns: 1fr auto; gap: 0; }
   .nav-dropdown > .nav-parent { padding: 12px 0; }
-  .nav-dropdown-toggle { justify-self: end; }
+  .nav-chevron-toggle { justify-self: end; }
   .nav-submenu {
     position: static;
     min-width: 0;
@@ -218,6 +222,14 @@ footer .eyebrow { color: var(--peach-light); }
   border: 0;
   font: inherit;
   cursor: pointer;
+}
+.nav-chevron-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 38px;
+  padding: 0;
 }
 
 /* Homepage hero artwork */
@@ -276,14 +288,14 @@ footer .eyebrow { color: var(--peach-light); }
 }
 
 /* Align the Services chevron with its label */
-.nav-dropdown-toggle.nav-chevron {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  width: 28px;
-  height: 38px;
-  padding: 0;
+.nav-chevron {
   position: relative;
-  top: -1px;
+  top: -2px;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
 }
